@@ -1,4 +1,4 @@
-## L-Code version 0.1 Reference Guide
+## dot-code version 0.1 Reference Guide
 
 The complete set of features and commands are listed on this page.
 
@@ -39,9 +39,9 @@ The complete set of features and commands are listed on this page.
 
 * Lines must be less than 127 characters (comments included).
 * Only alphanumeric & underscore characters `A-Z`, `0-9`, and `_`  should be used in variable names.
-* All upper-case words are reserved for L-Code. Use lower-case, or mixed-case for variable names.
+* All upper-case words are reserved for dot-code. Use lower-case, or mixed-case for variable names.
 * Spaces & tab can be used to indent commands for readability.
-* L-Code commands & parameters must be separated by colon characters `:`.
+* dot-code commands & parameters must be separated by colon characters `:`.
 
 Example:
 ```
@@ -138,7 +138,7 @@ Make LETTY stop performing program and shutdown. Can be used within a loaded _ru
 
 #### `INIT` - Restart/Reinitialize LETTY <a name="init"></a>
 
-Restart the L-Code parser. 
+Restart the dot-code parser. 
 
 Usage:
    `INIT:<init-level>`
@@ -164,13 +164,13 @@ Make LETTY to stop performing program. Same as `EXIT` command. Any skit being pl
 |       Command      |                                            Action                                           |
 |:------------------:|:-------------------------------------------------------------------------------------------:|
 |        PLAY        | Perform skit/action (add to a queue)                                                        |
-|        WAIT        | Pause L-Code program (not skit playback).                                                   |
+|        WAIT        | Pause dot-code program (not skit playback).                                                   |
 |        STOP        | Empty skit/action queue, and stop autorepeating skits (such as tail wagging).               |
 |        QUIT        | Empty skit/action queue, and immediately stop skit playback.                                |
 
 #### `PLAY` - Perform skit/action <a name="play"></a>
 
-Add a skit or action to the playback queue. You can dispatch several skits at once, and LETTY will perform them sequentially in turn. The L-Code program continues to run while the skit is being performed. If you want to pause the program until the skit finishes, see the WAIT command.
+Add a skit or action to the playback queue. You can dispatch several skits at once, and LETTY will perform them sequentially in turn. The dot-code program continues to run while the skit is being performed. If you want to pause the program until the skit finishes, see the WAIT command.
 
 Usage:
    `PLAY:ACTION:skitname[:optional parameters]`
@@ -219,14 +219,14 @@ WAIT
 
 #### `WAIT` - Pause Program <a name="wait"></a>
 
-Pause L-Code program temporarily from doing anything else.
+Pause dot-code program temporarily from doing anything else.
 
 Usage:
 ```
    WAIT              Pause until playback queue empty.  Queued skits continue.
                      Does nothing if nothing queued or being performed.
    WAIT:<number>     Wait number of milliseconds (1 to 30000).
-   WAIT:<part>       L-Code 1.2 and above.   Wait until given part of LETTY idle.
+   WAIT:<part>       dot-code 1.2 and above.   Wait until given part of LETTY idle.
 ```
 The time/number parameter has a resolution of 32 milliseconds, e.g,
 
@@ -249,10 +249,10 @@ The part parameter can be one of the following
 ```
 Examples:
 ```
-WAIT:2000   // Pause L-Code for two seconds.
+WAIT:2000   // Pause dot-code for two seconds.
   
 PLAY:ACTION:STAND
-WAIT        // Pause L-Code until STAND action finished.
+WAIT        // Pause dot-code until STAND action finished.
 ```
 
 #### `STOP` - Empty Playback Queue <a name="stop"></a>
@@ -331,7 +331,7 @@ Head_Tilt = -45
 |       BREAK      | Break out of loop                                                                          |
 
 #### `GO` - Jump to label <a name="go"></a>
-The L-Code program moves to jump label.
+The dot-code program moves to jump label.
 
 Usage:
    `GO:label`
@@ -639,7 +639,7 @@ NEXT
 |   RET   | Return from subroutine (context version) |
 
 #### `CALL` - Call a Subroutine <a name="call"></a>
-The L-Code program moves to the given label, but remembers where it came from. Using `RET` or `RETURN` resumes at the old location. You can pass arguments to subroutines by `PUSH`ing them beforehand. Arguments allow reusing a subroutine in different places, without dedicating variables. See ARG command for details.
+The dot-code program moves to the given label, but remembers where it came from. Using `RET` or `RETURN` resumes at the old location. You can pass arguments to subroutines by `PUSH`ing them beforehand. Arguments allow reusing a subroutine in different places, without dedicating variables. See ARG command for details.
 
 Usage:
    `CALL:label[:argument-count]`
@@ -681,7 +681,7 @@ RET
 ```
 
 #### `RETURN` - Return from Subroutine (stack version) <a name="return"></a>
-Return to L-Code position following `CALL` command. If returning optional value, then use the `POP` command to retrieve result.
+Return to dot-code position following `CALL` command. If returning optional value, then use the `POP` command to retrieve result.
 
 Usage:
    `RETURN[:<value>]`
@@ -700,7 +700,7 @@ RETURN:123
 ```
 
 #### `RET` - Return from Subroutine (context version) <a name="ret"></a>
-Return to L-Code position following `CALL` command. Return value placed into Context variable, for use with `CASE` statement. If value not given, or zero is returned, original Context value on entry to subroutine is returned.
+Return to dot-code position following `CALL` command. Return value placed into Context variable, for use with `CASE` statement. If value not given, or zero is returned, original Context value on entry to subroutine is returned.
 
 Usage:
   `RET:<new-context-value>`
@@ -826,7 +826,7 @@ VLOAD:somevar   // Load value stored in file /OPEN-R/APP/PC/AMS/SOMEVAR.SAV
 ```
 
 ### _Stack Commands_ <a name="stack"></a>
-The following commands operate on the stack. L-Code manages the stack in the same manner as Forth: The last item placed on the stack is the first one removed.
+The following commands operate on the stack. dot-code manages the stack in the same manner as Forth: The last item placed on the stack is the first one removed.
 
 |      Command     |                         Action                         |
 |:----------------:|:------------------------------------------------------:|
@@ -950,7 +950,7 @@ RND:somevar:1:10    // somevar set to random value between 1 and 10
 
 ### _Stack Operators_ <a name="soperators"></a>
 
-The following commands perform arithmetic on the stack. L-Code manages the stack in the same manner as Forth: The last item placed on the stack is the first one removed. To do math with the stack, first `PUSH` two values then perform the operation and `POP` the result. This is also called _postfix_ notation, as, `3 4 ADD`.
+The following commands perform arithmetic on the stack. dot-code manages the stack in the same manner as Forth: The last item placed on the stack is the first one removed. To do math with the stack, first `PUSH` two values then perform the operation and `POP` the result. This is also called _postfix_ notation, as, `3 4 ADD`.
 
 |        Variable        |                                     Value Parameter                                     |
 |:----------------------:|:---------------------------------------------------------------------------------------:|
