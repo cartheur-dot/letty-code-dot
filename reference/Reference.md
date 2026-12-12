@@ -1,6 +1,6 @@
 ## dot-code version 0.1 Reference Guide
 
-The complete set of features and commands are listed on this page.
+The complete set of version 0.1 features and commands is listed on this page. Where a feature requires a newer runtime, its minimum version is stated explicitly.
 
 ### Index of Features
 
@@ -159,7 +159,7 @@ Force LETTY to stop performing program, and cancel playback immediately also. Le
 
 Make LETTY to stop performing program. Same as `EXIT` command. Any skit being played will continue to run until finished.
 
-### _Action/Skit Commands_
+### _Action/Skit Commands_ <a name="action"></a>
 
 |       Command      |                                            Action                                           |
 |:------------------:|:-------------------------------------------------------------------------------------------:|

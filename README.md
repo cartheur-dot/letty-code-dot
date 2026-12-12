@@ -1,12 +1,18 @@
 # letty-code-dot
 
-A simplified interpreted language for dot and letty.
+`dot-code` (also referred to as `L-CODE`) is a compact interpreted language for programming dot, letty, and other personal robots. It is designed for expressive behavior scripts built from sensor data, variables, control flow, and built-in actions.
 
-## About `L-Code`
+## About the language
 
-The interpreter known as `L-CODE` offers an environment to execute a simplified interpreted scripting language that can be used to program dot and other kinds of personal robots. You can use sensor data, variables, `L-CODE`'s built-in commands, and more. You can customize dot to respond in customized ways or create animations with only a few lines of code. `L-CODE` is an interpreted language, so it is not recommended for complex calculations. although it does natively using its stack. The `L-CODE` program can be executed by copying it to a dot programming memory wafer with the `L-CODE` system runtime files. You can upload an `L-CODE` script to your dot by using a Bluetooth. This is the operating construct for our robotic product offerings, such as [letty](https://github.com/Emotional-Toys/animals-letty) and [dot](https://github.com/cartheur-dot/dot-os).
+Programs can coordinate actions such as movement, head tracking, sounds, and lights with only a few lines of code. The language includes variables, conditional and loop constructs, subroutines, and a small stack for simple calculations. It is intended for robot behavior rather than computation-heavy workloads.
 
-The code reference guide for version 0.1 is [here](/reference/Reference.md).
+Deploy a program alongside the `L-CODE` runtime files on a compatible dot programming memory wafer, then transfer it to the robot over Bluetooth. This language underpins robotic product work including [letty](https://github.com/Emotional-Toys/animals-letty) and [dot](https://github.com/cartheur-dot/dot-os).
+
+## Repository contents
+
+This repository currently contains the language reference and example behavior scripts. The product-specific interpreter is described in [baseline/README.md](baseline/README.md); it is not included here.
+
+Read the complete [dot-code reference guide](reference/Reference.md). The guide documents version 0.1 and notes where a feature requires a later runtime.
 
 ### An example behavior
 
